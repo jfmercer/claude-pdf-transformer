@@ -28,7 +28,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.11.26,<1"]
+requires = ["uv_build>=0.13.10,<1"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
@@ -61,7 +61,7 @@ max-args = 6 # keyword-only threshold params (max_size_mb, max_pages, …) threa
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"] # asserts are the point of tests
-"src/pdf_transformer/cli.py" = ["PLR0913"] # one flag per CLI option is inherent to Typer
+"src/pdf_transformer/cli.py" = ["PLR0913", "PLR0917"] # one flag per CLI option is inherent to Typer
 
 [tool.mypy]
 strict = true

@@ -78,4 +78,8 @@ never re-encoded.
   and gitleaks (secrets); `codeql.yml` runs CodeQL SAST. Superseded runs are cancelled
   via a `concurrency` group; push triggers only on `master` (PRs cover branches).
   Actions are pinned to version tags (`.github/zizmor.yml` relaxes zizmor's hash-pin
-  policy to ref-pin) — Dependabot keeps them and uv.lock updated.
+  policy to ref-pin) and resolved to commit SHAs in the workflow lockfile
+  `.github/workflows/actions.lock`. After adding or changing any `uses:` reference, run
+  `gh actions-lock` (extension: `gh extension install github/gh-actions-lock`) and commit
+  the result; `gh actions-lock --verify` checks it is current. Never edit it by hand.
+  Dependabot keeps actions (including their lockfile entries) and uv.lock updated.
