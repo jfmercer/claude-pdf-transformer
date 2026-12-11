@@ -117,7 +117,7 @@ jobs:
           persist-credentials: false
 
       - name: Lint workflow files
-        uses: raven-actions/actionlint@v2.2.0
+        uses: raven-actions/actionlint@v2.3.0
 
   gitleaks:
     runs-on: ubuntu-latest
